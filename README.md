@@ -125,6 +125,14 @@ O app é 100% estático (HTML, CSS e JavaScript), sem build.
 
 Se a oficina já tem domínio, é possível apontar um subdomínio (ex.: `os.mecanicasantana.com.br`) para o Netlify em **Domain settings**. O HTTPS é automático.
 
+### Alternativa já publicada — GitHub Pages
+
+O projeto também está publicado em **https://bbiel1.github.io/santana-os/** usando o repositório [bbiel1/santana-os](https://github.com/bbiel1/santana-os). Para atualizar:
+
+1. Faça as alterações na pasta local.
+2. Rode `git add -A`, `git commit -m "descrição"` e `git push`.
+3. O GitHub Pages reconstrua o site automaticamente em alguns minutos.
+
 ---
 
 ## 5. Instalar no celular/tablet
