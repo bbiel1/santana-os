@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Detalhe da ordem de serviço — Mecânica Santana." />
+    <title>Ordem de serviço — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-body" data-page="dashboard" data-title="Ordem de serviço" data-eyebrow="Detalhe da OS">
+    <div class="splash" id="splash">
+      <img src="assets/logo-mark.svg" alt="" width="74" height="74" />
+      <span>Santana OS</span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral"></aside>
+      <div class="app-main">
+        <header class="topbar" id="topbar"></header>
+        <main class="page" id="pageContent">
+          <div class="loading-block"><span class="spinner"></span> Carregando ordem de serviço…</div>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação mobile"></nav>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script src="js/vendor/jspdf.umd.min.js"></script>
+    <script type="module" src="js/pages/os.js"></script>
+  </body>
+</html>

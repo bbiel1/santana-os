@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Painel de ordens de serviço da Mecânica Santana." />
+    <title>Painel — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-body" data-page="dashboard" data-title="Painel de serviços" data-eyebrow="Mecânica Santana">
+    <div class="splash" id="splash">
+      <img src="assets/logo-mark.svg" alt="" width="74" height="74" />
+      <span>Santana OS</span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral"></aside>
+      <div class="app-main">
+        <header class="topbar" id="topbar"></header>
+        <main class="page">
+          <div class="banner" id="demoBanner">
+            <span data-icon="sparkles"></span>
+            <span><strong>Modo demonstração.</strong> Estes dados ficam apenas neste aparelho. Conecte o Supabase para sincronizar celular e tablet.</span>
+            <a class="btn btn-ghost btn-sm banner-action" href="config.html#nuvem">Conectar nuvem</a>
+          </div>
+
+          <div class="page-head">
+            <div>
+              <h2>Visão geral da oficina</h2>
+              <p id="todayLabel">Carregando…</p>
+            </div>
+            <div class="page-head-actions">
+              <a class="btn btn-ghost" href="index.html" id="refreshButton" data-icon="refresh">Atualizar</a>
+              <a class="btn btn-primary" href="nova-os.html" data-icon="plus">Nova OS</a>
+            </div>
+          </div>
+
+          <section class="stat-grid" aria-label="Resumo das ordens">
+            <article class="stat-card stat-blue">
+              <div class="stat-top"><span class="stat-label">Em andamento</span><span class="stat-icon" data-icon="wrench"></span></div>
+              <div class="stat-value" id="statProgress">—</div>
+              <div class="stat-foot" id="statProgressFoot">serviços na oficina</div>
+            </article>
+            <article class="stat-card stat-amber">
+              <div class="stat-top"><span class="stat-label">Aguardando peça</span><span class="stat-icon" data-icon="clock"></span></div>
+              <div class="stat-value" id="statWaiting">—</div>
+              <div class="stat-foot" id="statWaitingFoot">parados à espera</div>
+            </article>
+            <article class="stat-card stat-emerald">
+              <div class="stat-top"><span class="stat-label">Prontas p/ entrega</span><span class="stat-icon" data-icon="check-circle"></span></div>
+              <div class="stat-value" id="statReady">—</div>
+              <div class="stat-foot" id="statReadyFoot">serviços concluídos</div>
+            </article>
+            <article class="stat-card stat-violet">
+              <div class="stat-top"><span class="stat-label">Entregues no mês</span><span class="stat-icon" data-icon="trending-up"></span></div>
+              <div class="stat-value" id="statDelivered">—</div>
+              <div class="stat-foot" id="statDeliveredFoot">veículos devolvidos</div>
+            </article>
+          </section>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input id="searchInput" type="search" placeholder="Buscar por cliente, placa, OS ou serviço…" autocomplete="off" aria-label="Buscar ordens de serviço" />
+              <button class="icon-btn search-clear hidden" id="searchClear" type="button" aria-label="Limpar busca" data-icon="x"></button>
+            </div>
+          </div>
+
+          <div class="filter-row" id="filterRow" role="tablist" aria-label="Filtrar ordens"></div>
+
+          <div id="ordersContainer" class="orders-list" aria-live="polite">
+            <div class="loading-block"><span class="spinner"></span> Carregando ordens…</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação mobile"></nav>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script type="module" src="js/pages/dashboard.js"></script>
+  </body>
+</html>

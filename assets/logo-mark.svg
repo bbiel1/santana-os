@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mecânica Santana">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1B3D"/>
+      <stop offset="1" stop-color="#030917"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="28%" cy="18%" r="85%">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <g transform="translate(-60.6 117.1) scale(1.89)">
+    <path d="M70 54 C 110 32, 180 30, 240 50 C 248 53, 258 55, 265 57 C 255 52, 230 42, 190 38 C 150 34, 115 42, 70 54 Z" fill="#E2E8F0"/>
+    <path d="M85 53 C 130 35, 195 35, 252 50" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M72 65 L92 65 L108 94 L124 65 L144 65 L144 115 L126 115 L126 88 L112 112 L104 112 L90 88 L90 115 L72 115 Z" fill="#CBD5E1"/>
+    <path d="M148 67 C 180 67, 245 61, 260 76 C 240 76, 175 79, 150 72 Z" fill="#38BDF8"/>
+    <path d="M148 66 C 185 64, 255 60, 262 76 L262 82 L200 85 C 235 86, 262 90, 262 102 C 262 114, 230 117, 150 117 L150 102 C 205 102, 240 102, 240 96 C 240 92, 215 91, 190 90 C 155 89, 148 83, 148 76 Z" fill="#FFFFFF"/>
+    <path d="M148 77 C 190 73, 230 65, 250 67 C 220 73, 180 79, 148 77 Z" fill="#2563EB"/>
+  </g>
+</svg>

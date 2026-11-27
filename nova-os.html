@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Criar uma nova ordem de serviço na Mecânica Santana." />
+    <title>Nova OS — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-body" data-page="nova-os" data-title="Nova ordem de serviço" data-eyebrow="Abertura de OS">
+    <div class="splash" id="splash">
+      <img src="assets/logo-mark.svg" alt="" width="74" height="74" />
+      <span>Santana OS</span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral"></aside>
+      <div class="app-main">
+        <header class="topbar" id="topbar"></header>
+        <main class="page page-narrow">
+          <div class="breadcrumb">
+            <a href="index.html" data-icon="arrow-left">Voltar para o painel</a>
+          </div>
+
+          <div class="page-head">
+            <div>
+              <h2>Dados da nova ordem</h2>
+              <p>Registre o pedido do cliente e o que será feito. Leva menos de 2 minutos.</p>
+            </div>
+            <div class="page-head-actions">
+              <a class="btn btn-ghost" href="index.html" data-icon="x">Cancelar</a>
+            </div>
+          </div>
+
+          <form id="osForm" class="create-form" novalidate>
+            <section class="card">
+              <div class="step-head">
+                <span class="step-number">1</span>
+                <div><h3>Cliente e veículo</h3><p>Busque um cadastro existente ou crie na hora.</p></div>
+              </div>
+              <div class="card-body">
+                <div class="segmented" id="clientMode" role="tablist" aria-label="Tipo de cliente">
+                  <button type="button" class="active" data-client-mode="existing" role="tab" aria-selected="true">Cliente cadastrado</button>
+                  <button type="button" data-client-mode="new" role="tab" aria-selected="false">Novo cliente</button>
+                </div>
+
+                <div id="existingClientBox" style="margin-top:14px">
+                  <div class="combo" id="clientCombo">
+                    <label class="field-label" for="clientSearch">Buscar cliente <span class="req">*</span></label>
+                    <div class="input-icon" style="margin-top:6px">
+                      <span data-icon="search"></span>
+                      <input class="input" id="clientSearch" type="search" placeholder="Nome, telefone ou placa…" autocomplete="off" />
+                    </div>
+                    <div class="combo-list hidden" id="clientList" role="listbox"></div>
+                  </div>
+                  <div class="selected-client hidden" id="selectedClient"></div>
+                </div>
+
+                <div id="newClientBox" class="form-grid hidden" style="margin-top:14px">
+                  <div class="field">
+                    <label for="newClientName">Nome do cliente <span class="req">*</span></label>
+                    <input class="input" id="newClientName" name="newClientName" type="text" placeholder="Ex.: Carlos Eduardo Oliveira" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label for="newClientPhone">Telefone / WhatsApp</label>
+                    <input class="input" id="newClientPhone" name="newClientPhone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel" />
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div id="existingVehicleBox" class="hidden">
+                  <div class="field">
+                    <label for="vehicleSelect">Veículo <span class="req">*</span></label>
+                    <select class="select" id="vehicleSelect"></select>
+                  </div>
+                </div>
+
+                <div id="newVehicleBox" style="margin-top:12px">
+                  <div class="form-grid form-grid-3">
+                    <div class="field">
+                      <label for="vehiclePlate">Placa</label>
+                      <input class="input" id="vehiclePlate" name="vehiclePlate" type="text" placeholder="ABC-1D23" maxlength="8" autocomplete="off" style="text-transform:uppercase" />
+                    </div>
+                    <div class="field">
+                      <label for="vehicleMake">Marca</label>
+                      <input class="input" id="vehicleMake" name="vehicleMake" type="text" placeholder="Volkswagen" autocomplete="off" />
+                    </div>
+                    <div class="field">
+                      <label for="vehicleModel">Modelo <span class="req">*</span></label>
+                      <input class="input" id="vehicleModel" name="vehicleModel" type="text" placeholder="Gol 1.6" autocomplete="off" />
+                    </div>
+                    <div class="field">
+                      <label for="vehicleYear">Ano</label>
+                      <input class="input" id="vehicleYear" name="vehicleYear" type="number" min="1950" max="2100" placeholder="2018" inputmode="numeric" />
+                    </div>
+                    <div class="field">
+                      <label for="vehicleColor">Cor</label>
+                      <input class="input" id="vehicleColor" name="vehicleColor" type="text" placeholder="Prata" autocomplete="off" />
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm hidden" type="button" id="cancelNewVehicle" style="margin-top:10px" data-icon="corner-down-left">Usar veículo cadastrado</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="step-head">
+                <span class="step-number">2</span>
+                <div><h3>Pedido do cliente</h3><p>O que ele relatou e as condições de entrada do veículo.</p></div>
+              </div>
+              <div class="card-body">
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="complaint">Reclamação / solicitação <span class="req">*</span></label>
+                    <textarea class="textarea" id="complaint" name="complaint" placeholder="Ex.: Barulho forte ao frear e o volante treme acima de 80 km/h." required></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="diagnosis">Diagnóstico inicial <span class="muted" style="font-weight:500">(opcional)</span></label>
+                    <textarea class="textarea" id="diagnosis" name="diagnosis" placeholder="Pode preencher agora ou depois de avaliar o carro." rows="2"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="km">Quilometragem</label>
+                    <div class="input-suffix">
+                      <input class="input" id="km" name="km" type="number" min="0" step="1" placeholder="128450" inputmode="numeric" />
+                      <span>km</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="fuelLevel">Nível de combustível</label>
+                    <select class="select" id="fuelLevel" name="fuelLevel">
+                      <option value="">Não informado</option>
+                      <option>Reserva</option>
+                      <option>1/4</option>
+                      <option>1/2</option>
+                      <option>3/4</option>
+                      <option>Cheio</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="discount">Desconto</label>
+                    <div class="input-suffix">
+                      <input class="input" id="discount" name="discount" type="number" min="0" step="0.01" placeholder="0,00" inputmode="decimal" />
+                      <span>R$</span>
+                    </div>
+                  </div>
+                  <div class="field full">
+                    <label for="notes">Observações <span class="muted" style="font-weight:500">(aparecem no PDF)</span></label>
+                    <input class="input" id="notes" name="notes" type="text" placeholder="Ex.: cliente autorizou a troca por WhatsApp." autocomplete="off" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="step-head">
+                <span class="step-number">3</span>
+                <div><h3>Serviços e peças</h3><p>Toque no catálogo ou digite um item livre. Você pode adicionar mais depois.</p></div>
+              </div>
+              <div class="card-body">
+                <div class="quick-catalog" id="quickCatalog">
+                  <div class="loading-block" style="padding:16px"><span class="spinner"></span> Carregando catálogo…</div>
+                </div>
+                <div class="divider"></div>
+                <div class="items-editor" id="itemsEditor"></div>
+                <button class="btn btn-ghost btn-block" type="button" id="addItemBtn" style="margin-top:10px" data-icon="plus">Adicionar item manual</button>
+              </div>
+            </section>
+
+            <section class="card create-summary">
+              <div class="card-body">
+                <div class="create-summary-grid">
+                  <div>
+                    <h3 style="font-size:15px;margin-bottom:4px">Resumo da OS</h3>
+                    <p class="text-sm muted" id="summaryText">Selecione o cliente e adicione os itens.</p>
+                  </div>
+                  <div class="totals">
+                    <div class="total-row"><span>Subtotal</span><strong id="summarySubtotal">R$ 0,00</strong></div>
+                    <div class="total-row"><span>Desconto</span><strong class="discount-value" id="summaryDiscount">R$ 0,00</strong></div>
+                    <div class="total-row grand"><span>Total</span><strong id="summaryTotal">R$ 0,00</strong></div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <a class="btn btn-ghost" href="index.html">Cancelar</a>
+                  <button class="btn btn-primary btn-lg" id="createOrderBtn" type="submit" data-icon="check">Criar ordem de serviço</button>
+                </div>
+              </div>
+            </section>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação mobile"></nav>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script type="module" src="js/pages/nova-os.js"></script>
+  </body>
+</html>

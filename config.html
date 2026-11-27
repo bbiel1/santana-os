@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Configurações da oficina, catálogo e conexão com a nuvem." />
+    <title>Configurações — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-body" data-page="config" data-title="Configurações" data-eyebrow="Gestão da oficina">
+    <div class="splash" id="splash">
+      <img src="assets/logo-mark.svg" alt="" width="74" height="74" />
+      <span>Santana OS</span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral"></aside>
+      <div class="app-main">
+        <header class="topbar" id="topbar"></header>
+        <main class="page">
+          <div class="page-head">
+            <div>
+              <h2>Ajustes do Santana OS</h2>
+              <p>Dados da oficina, catálogo, sua conta e conexão com a nuvem.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+            <nav class="settings-nav" id="settingsNav" aria-label="Seções de configuração">
+              <button class="settings-tab active" type="button" data-tab="oficina" data-icon="building">Oficina</button>
+              <button class="settings-tab" type="button" data-tab="catalogo" data-icon="wrench">Catálogo</button>
+              <button class="settings-tab" type="button" data-tab="conta" data-icon="user">Conta</button>
+              <button class="settings-tab" type="button" data-tab="dados" data-icon="database">Dados</button>
+              <button class="settings-tab" type="button" data-tab="nuvem" data-icon="cloud">Nuvem</button>
+            </nav>
+
+            <div>
+              <section class="settings-section active" data-section="oficina">
+                <div class="card">
+                  <div class="card-head">
+                    <div><h3>Dados da oficina</h3><p>Essas informações aparecem no cabeçalho e no rodapé do PDF.</p></div>
+                  </div>
+                  <div class="card-body">
+                    <form id="workshopForm" class="form-grid" novalidate>
+                      <div class="field full">
+                        <label for="workshopName">Nome da oficina</label>
+                        <input class="input" id="workshopName" name="workshop_name" type="text" placeholder="Mecânica Santana" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopPhone">Telefone fixo</label>
+                        <input class="input" id="workshopPhone" name="phone" type="tel" placeholder="(11) 4533-3415" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopWhatsapp">WhatsApp</label>
+                        <input class="input" id="workshopWhatsapp" name="whatsapp" type="tel" placeholder="(11) 97511-6140" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopEmail">E-mail</label>
+                        <input class="input" id="workshopEmail" name="email" type="email" placeholder="contato@mecanicasantana.com.br" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopCnpj">CNPJ <span class="muted" style="font-weight:500">(opcional)</span></label>
+                        <input class="input" id="workshopCnpj" name="cnpj" type="text" placeholder="00.000.000/0000-00" />
+                      </div>
+                      <div class="field full">
+                        <label for="workshopAddress">Endereço</label>
+                        <input class="input" id="workshopAddress" name="address" type="text" placeholder="R. Névio Borgonovi, 785" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopDistrict">Bairro</label>
+                        <input class="input" id="workshopDistrict" name="district" type="text" placeholder="Jd. Pacaembu" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopCity">Cidade</label>
+                        <input class="input" id="workshopCity" name="city" type="text" placeholder="Jundiaí" />
+                      </div>
+                      <div class="field">
+                        <label for="workshopState">UF</label>
+                        <input class="input" id="workshopState" name="state" type="text" maxlength="2" placeholder="SP" style="text-transform:uppercase" />
+                      </div>
+                      <div class="field full">
+                        <label for="workshopNotes">Frase de destaque <span class="muted" style="font-weight:500">(opcional)</span></label>
+                        <input class="input" id="workshopNotes" name="notes" type="text" placeholder="Tradição desde 1989." />
+                      </div>
+                    </form>
+                    <div class="settings-actions">
+                      <button class="btn btn-ghost" type="button" id="reloadWorkshop" data-icon="refresh">Descartar alterações</button>
+                      <button class="btn btn-primary" type="button" id="saveWorkshop" data-icon="check">Salvar dados</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-section" data-section="catalogo">
+                <div class="card">
+                  <div class="card-head">
+                    <div><h3>Catálogo de serviços</h3><p>Os itens ficam disponíveis para adicionar na hora de abrir uma OS.</p></div>
+                    <button class="btn btn-soft btn-sm" type="button" id="addCatalogButton" data-icon="plus">Novo serviço</button>
+                  </div>
+                  <div class="card-body">
+                    <div class="catalog-list" id="catalogList">
+                      <div class="loading-block"><span class="spinner"></span> Carregando catálogo…</div>
+                    </div>
+                    <p class="field-hint" style="margin-top:12px">Os valores do catálogo são apenas uma sugestão: você pode alterar o valor em cada OS.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-section" data-section="conta">
+                <div class="card">
+                  <div class="card-head"><div><h3>Sua conta</h3><p>Perfil usado no app e no registro do checklist.</p></div></div>
+                  <div class="card-body">
+                    <div class="account-card" id="accountCard"></div>
+                    <form id="accountForm" class="form-grid" novalidate>
+                      <div class="field full">
+                        <label for="accountName">Seu nome</label>
+                        <input class="input" id="accountName" type="text" placeholder="Marcelo Santana" />
+                      </div>
+                    </form>
+                    <div class="settings-actions">
+                      <button class="btn btn-primary" type="button" id="saveAccount" data-icon="check">Salvar nome</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card" id="passwordCard">
+                  <div class="card-head"><div><h3>Senha</h3><p>Troque a senha de acesso ao app.</p></div></div>
+                  <div class="card-body">
+                    <div id="demoPasswordNote" class="banner hidden" style="margin-bottom:16px">
+                      <span data-icon="info"></span>
+                      <span>No modo demonstração não existe senha. Conecte a nuvem para usar autenticação real.</span>
+                    </div>
+                    <form id="passwordForm" class="form-grid">
+                      <div class="field full">
+                        <label for="newPassword">Nova senha</label>
+                        <input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo de 6 caracteres" />
+                      </div>
+                      <div class="field full">
+                        <label for="confirmPassword">Confirmar nova senha</label>
+                        <input class="input" id="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Repita a nova senha" />
+                      </div>
+                    </form>
+                    <div class="settings-actions">
+                      <button class="btn btn-primary" type="button" id="savePassword" data-icon="shield">Alterar senha</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-head"><div><h3>Sessão</h3><p>Saia deste aparelho com segurança.</p></div></div>
+                  <div class="card-body">
+                    <p class="text-sm muted" style="margin-bottom:14px">Ao sair, o app lembra apenas a conexão. Seus dados continuam salvos.</p>
+                    <button class="btn btn-danger-ghost" type="button" id="logoutButton" data-icon="logout">Sair da conta</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-section" data-section="dados">
+                <div class="card">
+                  <div class="card-head"><div><h3>Backup e exportação</h3><p>Baixe uma cópia dos seus registros em CSV (abre no Excel e Google Sheets).</p></div></div>
+                  <div class="card-body">
+                    <div class="action-list">
+                      <button class="btn btn-ghost" type="button" id="exportClientes" data-icon="download">Exportar clientes e veículos</button>
+                      <button class="btn btn-ghost" type="button" id="exportOrdens" data-icon="download">Exportar ordens de serviço</button>
+                    </div>
+                    <p class="field-hint" style="margin-top:12px">Recomendamos exportar uma vez por mês e guardar o arquivo no computador ou na nuvem.</p>
+                  </div>
+                </div>
+
+                <div class="card danger-zone" id="demoDataCard">
+                  <div class="card-head"><div><h3>Dados de demonstração</h3><p>Estas ações existem apenas enquanto o app está sem nuvem.</p></div></div>
+                  <div class="card-body">
+                    <p class="text-sm muted" style="margin-bottom:14px">Restaurar recria clientes e ordens de exemplo. Limpar remove clientes, veículos e OS deste aparelho, mantendo o catálogo e os dados da oficina.</p>
+                    <div class="settings-actions" style="justify-content:flex-start">
+                      <button class="btn btn-ghost" type="button" id="resetDemo" data-icon="refresh">Restaurar exemplos</button>
+                      <button class="btn btn-danger-ghost" type="button" id="wipeDemo" data-icon="trash">Limpar movimentações</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-section" data-section="nuvem">
+                <div class="card">
+                  <div class="card-head"><div><h3>Conexão com a nuvem</h3><p>Supabase: banco, login e sincronização em tempo real.</p></div></div>
+                  <div class="card-body">
+                    <div class="cloud-status" id="cloudStatus"></div>
+                    <form id="cloudForm" class="form-grid" novalidate>
+                      <div class="field full">
+                        <label for="cloudUrl">URL do projeto</label>
+                        <input class="input" id="cloudUrl" type="url" placeholder="https://seu-projeto.supabase.co" />
+                      </div>
+                      <div class="field full">
+                        <label for="cloudKey">Chave anon / public</label>
+                        <input class="input" id="cloudKey" type="text" placeholder="eyJhbGciOi…" autocomplete="off" spellcheck="false" />
+                        <small class="field-hint">Nunca use a chave service_role no navegador.</small>
+                      </div>
+                    </form>
+                    <div class="settings-actions">
+                      <button class="btn btn-ghost" type="button" id="disconnectCloud" data-icon="cloud-off">Desconectar</button>
+                      <button class="btn btn-primary" type="button" id="saveCloud" data-icon="cloud">Salvar conexão</button>
+                    </div>
+                    <hr />
+                    <h4 style="font-size:13px;margin-bottom:6px">Como configurar</h4>
+                    <ol class="cloud-steps">
+                      <li>Crie um projeto gratuito em <strong>supabase.com</strong>.</li>
+                      <li>No <strong>SQL Editor</strong>, execute o arquivo <a class="link" href="supabase/schema.sql" target="_blank" rel="noopener">supabase/schema.sql</a>.</li>
+                      <li>Em <strong>Authentication → Users</strong>, crie o usuário do seu pai (e os demais depois). Desative o cadastro público.</li>
+                      <li>Em <strong>Project Settings → API</strong>, copie a Project URL e a chave <em>anon public</em> para os campos acima.</li>
+                      <li>Salve, entre com o usuário criado e teste em dois aparelhos.</li>
+                    </ol>
+                    <div class="banner" style="margin-top:16px;margin-bottom:0">
+                      <span data-icon="shield"></span>
+                      <span>O modo nuvem usa políticas de acesso (RLS) para que só usuários da oficina vejam os dados.</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação mobile"></nav>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script type="module" src="js/pages/config.js"></script>
+  </body>
+</html>

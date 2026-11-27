@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Santana OS — ordens de serviço da Mecânica Santana. Acompanhe serviços, checklist e PDF em qualquer aparelho." />
+    <title>Entrar — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="login-page">
+    <section class="login-visual" aria-label="Apresentação">
+      <div>
+        <a class="login-brand" href="login.html" aria-label="Santana OS">
+          <img src="assets/logo-mark.svg" alt="" width="58" height="58" />
+          <span>
+            <strong>Santana <em>OS</em></strong>
+            <span>Oficina Mecânica Santana</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="login-hero">
+        <span class="eyebrow">Feito para a rotina da oficina</span>
+        <h1>Ordens de serviço <span>sem papel e sem bagunça.</span></h1>
+        <p>Registre o pedido do cliente, acompanhe o checklist em tempo real e entregue uma OS profissional em PDF. Tudo na mesma conta no celular, no tablet e no computador.</p>
+        <div class="login-features">
+          <div class="login-feature">
+            <span class="feature-icon" data-icon="clipboard"></span>
+            <span><strong>Checklist que atualiza na hora</strong><small>Marque o que já foi feito e veja no outro aparelho.</small></span>
+          </div>
+          <div class="login-feature">
+            <span class="feature-icon" data-icon="file-text"></span>
+            <span><strong>PDF com a identidade da Santana</strong><small>Baixe ou envie direto no WhatsApp do cliente.</small></span>
+          </div>
+          <div class="login-feature">
+            <span class="feature-icon" data-icon="cloud"></span>
+            <span><strong>A mesma conta em qualquer aparelho</strong><small>Seu pai no celular, você no tablet — tudo sincronizado.</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-foot">
+        <span>© <span id="year"></span> Mecânica Santana</span>
+        <span>Jundiaí – SP · desde 1989</span>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          <img src="assets/logo-mark.svg" alt="" width="64" height="64" />
+          <strong>Santana <em>OS</em></strong>
+          <span>Oficina Mecânica Santana</span>
+        </div>
+
+        <h2>Bem-vindo de volta</h2>
+        <p>Entre para acompanhar as ordens de serviço da oficina.</p>
+
+        <div class="login-error" id="loginError" role="alert"></div>
+
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <div class="input-icon">
+              <span data-icon="mail"></span>
+              <input class="input" id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="voce@mecanicasantana.com.br" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Senha</label>
+            <div class="password-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required minlength="4" />
+              <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" data-icon="eye"></button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="loginSubmit" type="submit" data-icon="arrow-right">Entrar</button>
+        </form>
+
+        <div class="login-note" id="demoNote">
+          <span data-icon="alert"></span>
+          <span><strong>Modo demonstração.</strong> Os dados ficam salvos somente neste aparelho. Use os botões abaixo para entrar e testar o app.</span>
+        </div>
+
+        <div class="login-demo" id="demoBox">
+          <button class="btn btn-ghost btn-lg btn-block" id="demoButton" type="button" data-icon="sparkles">Entrar na demonstração</button>
+          <p>Entre com a conta de exemplo da oficina. Você pode conectar o Supabase depois, em Configurações.</p>
+        </div>
+
+        <div class="login-help" id="loginHelp">
+          <button type="button" id="forgotButton">Esqueci minha senha</button>
+          <span aria-hidden="true"> · </span>
+          <button type="button" id="connectButton">Conectar à nuvem</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script type="module" src="js/pages/login.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

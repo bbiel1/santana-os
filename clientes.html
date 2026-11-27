@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030917" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Santana OS" />
+    <meta name="description" content="Clientes, veículos e histórico de ordens da Mecânica Santana." />
+    <title>Clientes — Santana OS</title>
+    <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="app-body" data-page="clientes" data-title="Clientes" data-eyebrow="Cadastro e histórico">
+    <div class="splash" id="splash">
+      <img src="assets/logo-mark.svg" alt="" width="74" height="74" />
+      <span>Santana OS</span>
+    </div>
+
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menu lateral"></aside>
+      <div class="app-main">
+        <header class="topbar" id="topbar"></header>
+        <main class="page">
+          <div class="page-head">
+            <div>
+              <h2>Clientes da oficina</h2>
+              <p id="clientsSummary">Carregando clientes…</p>
+            </div>
+            <div class="page-head-actions">
+              <button class="btn btn-ghost" type="button" id="exportClients" data-icon="download">Exportar</button>
+              <button class="btn btn-primary" type="button" id="newClientButton" data-icon="user-plus">Novo cliente</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span data-icon="search"></span>
+              <input id="clientSearch" type="search" placeholder="Buscar por nome, telefone ou placa…" autocomplete="off" aria-label="Buscar clientes" />
+              <button class="icon-btn search-clear hidden" id="clientSearchClear" type="button" aria-label="Limpar busca" data-icon="x"></button>
+            </div>
+          </div>
+
+          <div id="clientsContainer">
+            <div class="loading-block"><span class="spinner"></span> Carregando clientes…</div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Navegação mobile"></nav>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-root"></div>
+
+    <script src="js/vendor/supabase.js"></script>
+    <script type="module" src="js/pages/clientes.js"></script>
+  </body>
+</html>
