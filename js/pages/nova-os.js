@@ -1,5 +1,6 @@
 import * as Store from "../store.js";
 import { bootPage } from "../app.js";
+import { isPlateLookupAvailable, lookupAndFill } from "../plate.js";
 import {
   escapeHtml,
   formatMoney,
@@ -54,6 +55,8 @@ function cacheElements() {
   els.vehicleModel = document.getElementById("vehicleModel");
   els.vehicleYear = document.getElementById("vehicleYear");
   els.vehicleColor = document.getElementById("vehicleColor");
+  els.lookupPlateBtn = document.getElementById("lookupPlateBtn");
+  els.plateHint = document.getElementById("plateHint");
   els.complaint = document.getElementById("complaint");
   els.diagnosis = document.getElementById("diagnosis");
   els.km = document.getElementById("km");
@@ -106,8 +109,19 @@ function bindStaticEvents() {
 
   els.vehiclePlate.addEventListener("input", () => {
     els.vehiclePlate.value = els.vehiclePlate.value.toUpperCase();
+    if (els.plateHint) {
+      els.plateHint.textContent = "";
+      els.plateHint.classList.remove("is-warning");
+    }
     updateSummary();
   });
+
+  if (els.lookupPlateBtn && isPlateLookupAvailable()) {
+    els.lookupPlateBtn.addEventListener("click", handlePlateLookup);
+  } else {
+    els.lookupPlateBtn?.classList.add("hidden");
+  }
+
   [els.vehicleMake, els.vehicleModel, els.vehicleYear, els.vehicleColor, els.newClientName, els.newClientPhone, els.complaint].forEach((input) => {
     input.addEventListener("input", updateSummary);
   });
@@ -307,6 +321,10 @@ function showNewVehicleFields(show) {
     els.vehicleModel.value = "";
     els.vehicleYear.value = "";
     els.vehicleColor.value = "";
+    if (els.plateHint) {
+      els.plateHint.textContent = "";
+      els.plateHint.classList.remove("is-warning");
+    }
   }
 }
 
@@ -426,6 +444,24 @@ function updateSummary() {
   if (vehicleLabel) parts.push(vehicleLabel);
   parts.push(`${validItems.length} ${validItems.length === 1 ? "item" : "itens"}`);
   els.summaryText.textContent = parts.join(" · ");
+}
+
+async function handlePlateLookup() {
+  try {
+    const info = await lookupAndFill({
+      plateInput: els.vehiclePlate,
+      makeInput: els.vehicleMake,
+      modelInput: els.vehicleModel,
+      yearInput: els.vehicleYear,
+      colorInput: els.vehicleColor,
+      button: els.lookupPlateBtn,
+      hint: els.plateHint,
+    });
+    updateSummary();
+    toast(`Dados de ${info.placa} preenchidos.`, "success", 2600);
+  } catch (error) {
+    toast(error.message || "Não foi possível consultar a placa.", "error", 6000);
+  }
 }
 
 async function submitOrder(event) {

@@ -819,6 +819,17 @@ hr {
   color: var(--muted-2);
 }
 
+.field-hint.is-warning {
+  color: #fca5a5;
+  font-weight: 600;
+}
+
+.plate-lookup-btn {
+  width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+
 .field-error {
   font-size: 11px;
   color: #fca5a5;

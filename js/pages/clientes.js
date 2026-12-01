@@ -1,5 +1,6 @@
 import * as Store from "../store.js";
 import { bootPage } from "../app.js";
+import { isPlateLookupAvailable, lookupAndFill } from "../plate.js";
 import {
   confirmDialog,
   debounce,
@@ -364,6 +365,8 @@ function openVehicleModal(client) {
       <div class="field">
         <label for="vehiclePlate">Placa</label>
         <input class="input" id="vehiclePlate" type="text" placeholder="ABC-1D23" maxlength="8" style="text-transform:uppercase" autofocus />
+        <button class="btn btn-soft btn-sm plate-lookup-btn" type="button" id="lookupPlateBtn">${icon("search", 15)} Buscar dados</button>
+        <small class="field-hint" id="plateHint"></small>
       </div>
       <div class="field">
         <label for="vehicleMake">Marca</label>
@@ -390,10 +393,38 @@ function openVehicleModal(client) {
     onMount(root, close) {
       const save = root.querySelector("[data-save]");
       const form = root.querySelector("#vehicleForm");
+      const plateInput = form.querySelector("#vehiclePlate");
+      const plateHint = form.querySelector("#plateHint");
+      const lookupBtn = form.querySelector("#lookupPlateBtn");
       root.querySelector("[data-cancel]").addEventListener("click", close);
-      form.querySelector("#vehiclePlate").addEventListener("input", (event) => {
-        event.target.value = event.target.value.toUpperCase();
+
+      plateInput.addEventListener("input", () => {
+        plateInput.value = plateInput.value.toUpperCase();
+        plateHint.textContent = "";
+        plateHint.classList.remove("is-warning");
       });
+
+      if (isPlateLookupAvailable()) {
+        lookupBtn.addEventListener("click", async () => {
+          try {
+            const info = await lookupAndFill({
+              plateInput,
+              makeInput: form.querySelector("#vehicleMake"),
+              modelInput: form.querySelector("#vehicleModel"),
+              yearInput: form.querySelector("#vehicleYear"),
+              colorInput: form.querySelector("#vehicleColor"),
+              button: lookupBtn,
+              hint: plateHint,
+            });
+            toast(`Dados de ${info.placa} preenchidos.`, "success", 2600);
+          } catch (error) {
+            toast(error.message || "Não foi possível consultar a placa.", "error", 6000);
+          }
+        });
+      } else {
+        lookupBtn.classList.add("hidden");
+      }
+
       save.addEventListener("click", async () => {
         const plate = form.querySelector("#vehiclePlate").value.trim();
         const model = form.querySelector("#vehicleModel").value.trim();

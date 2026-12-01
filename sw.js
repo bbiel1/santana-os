@@ -1,6 +1,6 @@
 /* Service worker do Santana OS — cache do app shell e uso offline básico. */
 
-const VERSION = "santana-os-v1.0.1";
+const VERSION = "santana-os-v1.1.0";
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -26,6 +26,7 @@ const SHELL = [
   "js/logo-data.js",
   "js/store.js",
   "js/app.js",
+  "js/plate.js",
   "js/pdf.js",
   "js/pages/login.js",
   "js/pages/dashboard.js",

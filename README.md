@@ -44,6 +44,7 @@ Também é possível entrar digitando qualquer e-mail e uma senha com 4 ou mais 
 - Compartilhamento do PDF pelo menu nativo do celular (quando suportado) ou download.
 - Resumo da OS para enviar no WhatsApp.
 - Cadastro de clientes e veículos com histórico de ordens.
+- Consulta de placa opcional: preenche marca, modelo, ano e cor a partir da placa (precisa da nuvem e de uma chave do provedor).
 - Configurações da oficina, catálogo, conta, conexão com a nuvem e exportação CSV.
 - PWA instalável com ícone próprio e página de “sem conexão”.
 
@@ -65,6 +66,7 @@ O plano gratuito do Supabase é suficiente para a oficina. O projeto pode ser pa
 2. Copie todo o conteúdo de `supabase/schema.sql` e execute.
 3. (Opcional) Execute `supabase/seed.sql` para recriar configurações e catálogo iniciais.
 4. Se precisar reaplicar apenas as permissões, execute `supabase/policies.sql`.
+5. Se você já tinha o schema antes da consulta de placa, execute também `supabase/plate_cache.sql`.
 
 O schema cria:
 
@@ -167,6 +169,7 @@ site pai oficina/
 │  ├─ utils.js             Ícones, formatação, modais, toasts
 │  ├─ store.js             Camada de dados (demo + Supabase)
 │  ├─ app.js               Shell, sessão e navegação
+│  ├─ plate.js             Consulta de placa pela Edge Function
 │  ├─ pdf.js               Geração e compartilhamento do PDF
 │  ├─ logo-data.js         Logo embutida no PDF
 │  ├─ pages/               Módulos de cada página
@@ -175,7 +178,11 @@ site pai oficina/
 └─ supabase/
    ├─ schema.sql           Instalação completa
    ├─ policies.sql         Apenas RLS/permissões
-   └─ seed.sql             Dados iniciais de produção
+   ├─ seed.sql             Dados iniciais de produção
+   ├─ plate_cache.sql      Cache da consulta de placa (migração)
+   └─ functions/
+      └─ consulta-placa/
+         └─ index.ts      Edge Function da consulta de placa
 ```
 
 Bibliotecas locais em `js/vendor/`: jsPDF 2.x e Supabase JS 2.x. A fonte Inter é carregada do Google Fonts; offline o app usa a fonte do sistema.
@@ -206,6 +213,7 @@ O app mostra no painel quantas OS estão em andamento, aguardando peça, prontas
 - **Projeto gratuito do Supabase:** pode pausar após dias sem uso. Reative no painel e o app volta a sincronizar.
 - **Backup:** use **Configurações → Dados** para exportar clientes e ordens em CSV. Guarde uma cópia de vez em quando.
 - **Preços do catálogo:** começam zerados em produção. Abra **Configurações → Catálogo** e preencha os valores da oficina.
+- **Consulta de placa:** é opcional e usa créditos pagos do provedor (as primeiras consultas são grátis). Se a API falhar, estiver sem saldo ou a função não estiver publicada, o cadastro manual do veículo continua funcionando normalmente. A chave fica só no segredo da Edge Function, nunca no navegador.
 
 ---
 
@@ -240,3 +248,60 @@ Confirme que `js/logo-data.js` e `assets/logo.png` estão no deploy. A logo do P
 - Configuração da nuvem: `santana.cloud.v1`
 
 Em **Configurações → Dados** há botões para restaurar os exemplos ou limpar todas as movimentações do modo demonstração.
+
+---
+
+## 11. Consulta de placa (opcional)
+
+Quando o app está conectado à nuvem, aparece o botão **Buscar dados pela placa** no cadastro de veículo (em **Nova OS** e em **Clientes → Adicionar veículo**). Ele preenche marca, modelo, ano e cor — e mostra FIPE, município/UF e indício de roubo quando o provedor retorna esses dados.
+
+A consulta passa por uma **Edge Function do Supabase**, então a chave do provedor não fica exposta no site. O resultado fica em cache por 30 dias (placa não encontrada: 1 dia), para não cobrar a mesma placa de novo.
+
+### 11.1 Criar a conta no provedor
+
+1. Crie uma conta em [consultadeplaca.net](https://consultadeplaca.net/desenvolvedores).
+2. Ative a API e gere uma chave `cdp_live_...` com o escopo `lookups`.
+3. As primeiras 20 consultas são grátis; depois, R$ 0,07 por placa nova e R$ 0,05 para repetir a mesma placa em até 30 dias.
+4. Para testar sem gastar, use a placa `TST0001` (funciona com chave de teste `cdp_test_...` ou de produção).
+
+> O provedor só devolve dados do veículo. Nome, CPF e endereço do proprietário não são retornados.
+
+### 11.2 Criar o cache no banco
+
+Se você já tinha rodado o `schema.sql` antes desta versão, execute `supabase/plate_cache.sql` no **SQL Editor**. Em uma instalação nova, o `schema.sql` já cria a tabela `plate_lookups`.
+
+### 11.3 Publicar a Edge Function
+
+**Opção A — pelo painel do Supabase**
+
+1. Abra **Edge Functions → Deploy a new function**.
+2. Nome: `consulta-placa`.
+3. Cole o conteúdo de `supabase/functions/consulta-placa/index.ts`.
+4. Faça o deploy (a verificação de JWT deve ficar ligada, que é o padrão).
+5. Em **Edge Functions → Secrets**, adicione `CDP_API_KEY` com a chave `cdp_live_...`.
+
+**Opção B — pela CLI**
+
+```powershell
+supabase login
+supabase link --project-ref SEU_PROJECT_REF
+supabase secrets set CDP_API_KEY=cdp_live_sua_chave
+supabase functions deploy consulta-placa
+```
+
+### 11.4 Testar
+
+1. Abra o app publicado e entre com a conta da oficina.
+2. Vá em **Nova OS → Novo veículo** ou **Clientes → Adicionar veículo**.
+3. Digite `TST0001` e toque em **Buscar dados pela placa**.
+4. Confira se os campos foram preenchidos. Depois teste uma placa real.
+5. Repetir a mesma placa dentro do cache não faz nova consulta.
+
+### 11.5 Problemas comuns
+
+- **“Consulta de placa não configurada”** — falta o segredo `CDP_API_KEY` na Edge Function.
+- **“A chave da API de placa está inválida/expirada”** — gere outra chave no painel do provedor e atualize o segredo.
+- **“Sem saldo”** — recarregue o saldo no painel do provedor.
+- **“Serviço indisponível”** — o provedor pode estar fora do ar; tente de novo. Consulta que falha não é cobrada.
+- **Erro de região/IP** — o provedor pode bloquear o IP da função. Confira as regiões e IPs permitidos no painel do provedor.
+- **A função não foi encontrada** — confira se o nome é exatamente `consulta-placa` e se o deploy terminou.

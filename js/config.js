@@ -11,7 +11,7 @@ export const APP_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: "",
   demo: true,
-  version: "1.0.1",
+  version: "1.1.0",
   workshop: {
     name: "Mecânica Santana",
     city: "Jundiaí – SP",
